@@ -4,7 +4,13 @@ A Retrieval-Augmented Generation pipeline for analyzing system log files. Parses
 
 ## Installation
 
-Create virtual environment and install dependencies:
+Python 3.12 or newer is required. With uv, create the project environment and install the locked dependencies:
+
+```bash
+uv sync --python 3.12
+```
+
+Or create a virtual environment and install from requirements.txt:
 
 ```bash
 python -m venv .venv
@@ -76,6 +82,7 @@ Then upload logs via sidebar, optionally remove sensitive data, and ask question
 ```
 main.py                      CLI entry point
 app.py                       Streamlit web UI
+evaluate_retrieval.py        Recall@k, MRR, and hit-rate evaluation
 log_parser/                  Log parsing with heuristics
   parser.py                  Main parser with fallback
   log_cleaner.py             Pattern removal utilities
@@ -89,6 +96,9 @@ analyzevectors/              RAG analyzer
 data/
   logfiles/                  Raw log files
   vector_store/              Persisted FAISS index
+evaluation/
+  queries.json               40 manually labeled retrieval queries
+tests/                       Focused unit and regression tests
 requirements.txt             Python dependencies
 pyproject.toml               Project configuration
 ```
@@ -99,7 +109,7 @@ max_lines: Max lines per file (default: None, all lines)
 clean_patterns: Remove patterns like ipv4, uuid, pid, tid, email, memory_address, url (default: None)
 chunk_size: Characters per chunk (default: 512)
 top_k: Retrieved chunks for context (default: 10)
-alpha: Hybrid search weight, 1.0=dense only, 0.0=sparse only (default is 0.7)
+alpha: Hybrid search weight, 1.0=dense only, 0.0=sparse only (default is 0.3)
 model: LLM model for analysis (default: llama-3.1-8b-instant)
 
 ## Pattern Cleaning
@@ -169,6 +179,7 @@ docs = parser.to_documents()
 ## Retrieval and Reranking
 
 The analyzer retrieves log chunks using hybrid search: dense vectors (FAISS) combined with keyword scores (BM25). Retrieved chunks are then reranked with a cross-encoder model (ms-marco-MiniLM) to improve relevance before passing to the LLM.
+The final ranking blends normalized cross-encoder and hybrid scores (70% reranker, 30% hybrid) so exact log terms and timestamps remain influential. BM25 indexes fractional timestamps both precisely and at second-level granularity, distinguishing events in the same second without losing compatibility with queries that omit fractional seconds.
 
 ```python
 from analyzevectors import LogAnalyzer
@@ -177,7 +188,7 @@ analyzer = LogAnalyzer(
     vector_store=store,
     embedder=embedder,
     top_k=10,
-    alpha=0.7,
+    alpha=0.3,
     reranker_model="cross-encoder/ms-marco-MiniLM-L-6-v2",
     rerank_multiplier=4
 )
@@ -189,6 +200,30 @@ results = analyzer.retrieve(query)
 result = analyzer.analyze(query)
 ```
 The retrieve method fetches top_k * rerank_multiplier candidates, then reranks to the final top_k.
+
+## Retrieval Evaluation
+
+Evaluate the hybrid search and configured reranker against the labeled log-evidence queries:
+
+```bash
+.\.venv\Scripts\python.exe main.py ingest
+.\.venv\Scripts\python.exe evaluate_retrieval.py --k 10
+.\.venv\Scripts\python.exe -m unittest discover -s tests
+```
+
+The evaluator reports macro-averaged Recall@k, MRR, and HitRate@k, plus per-query scores. It does not compare against dense-only or BM25-only retrieval and does not call the LLM. The labels in `evaluation/queries.json` are text anchors matched to chunks in the current vector store; inspect and expand them when adding logs or changing the benchmark. Re-ingest logs after parser changes before evaluating, and only quote measured scores together with the benchmark size and k value.
+
+### Measured result
+
+On the included 40-query labeled benchmark, using the rebuilt 54,768-chunk index, `k=10`, `alpha=0.3`, and the 70/30 cross-encoder/hybrid score blend:
+
+| Metric | Macro score |
+| --- | ---: |
+| Recall@10 | 1.000 |
+| MRR | 0.938 |
+| HitRate@10 | 1.000 |
+
+The 40 manually labeled queries are timestamp-specific event lookups over the two checked-in Cinder and Glance logs. This focused offline benchmark is not a general quality guarantee; validate with a larger, independently sampled dataset before making broad performance claims.
 
 ## Troubleshooting
 

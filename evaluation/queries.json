@@ -1,0 +1,247 @@
+{
+  "version": 1,
+  "queries": [
+    {
+      "query": "In the 2021-04-07 14:00:04 Cinder audit, how many snapshots and backups were found?",
+      "relevant_texts": [
+        "2021-04-07 14:00:04.034 108577 cinder [req-a7b7769b-2e96-4abd-9c4a-762df19f2989 - - - - -] found 0 snapshots",
+        "2021-04-07 14:00:04.047 108577 cinder [req-a7b7769b-2e96-4abd-9c4a-762df19f2989 - - - - -] found 0 backups"
+      ]
+    },
+    {
+      "query": "What was the conclusion of the 2021-04-07 14:00:04 Cinder volume audit?",
+      "relevant_texts": [
+        "2021-04-07 14:00:04.047 108577 cinder [req-a7b7769b-2e96-4abd-9c4a-762df19f2989 - - - - -] volume usage audit completed"
+      ]
+    },
+    {
+      "query": "What issue did the Cinder volume manager report at 2021-04-28 17:50:09?",
+      "relevant_texts": [
+        "2021-04-28 17:50:09.815"
+      ]
+    },
+    {
+      "query": "Why did the Cinder driver status update fail at 2021-04-28 17:50:25?",
+      "relevant_texts": [
+        "2021-04-28 17:50:25.455"
+      ]
+    },
+    {
+      "query": "Which Glance store options were deprecated at 2021-04-09 05:53:10?",
+      "relevant_texts": [
+        "2021-04-09 05:53:10.002",
+        "2021-04-09 05:53:10.004"
+      ]
+    },
+    {
+      "query": "What did Keystone middleware warn about at 2021-06-09 12:18:40.009?",
+      "relevant_texts": [
+        "2021-06-09 12:18:40.009"
+      ]
+    },
+    {
+      "query": "What option replaces database idle_timeout in the 2021-06-06 00:16:30.917 warning?",
+      "relevant_texts": [
+        "2021-06-06 00:16:30.917"
+      ]
+    },
+    {
+      "query": "What status did the Cinder root endpoint return at 2021-04-28 17:51:02?",
+      "relevant_texts": [
+        "2021-04-28 17:51:02.635"
+      ]
+    },
+    {
+      "query": "How many Cinder volumes were found by the 2021-04-07 15:00:05.228 audit?",
+      "relevant_texts": [
+        "2021-04-07 15:00:05.228"
+      ]
+    },
+    {
+      "query": "How many snapshots did Cinder find during the 2021-04-07 15:00:05.327 audit?",
+      "relevant_texts": [
+        "2021-04-07 15:00:05.327"
+      ]
+    },
+    {
+      "query": "How many backups were found during the Cinder audit at 2021-04-07 15:00:05.342?",
+      "relevant_texts": [
+        "2021-04-07 15:00:05.342 116194 cinder [req-5e5b5946-2afd-46fe-ad29-529969a0f854 - - - - -] found 0 backups"
+      ]
+    },
+    {
+      "query": "How many volumes were found in the 2021-04-07 16:00:04.229 Cinder audit?",
+      "relevant_texts": [
+        "2021-04-07 16:00:04.229"
+      ]
+    },
+    {
+      "query": "Did the Cinder audit at 2021-04-07 16:00:04.322 find any snapshots?",
+      "relevant_texts": [
+        "2021-04-07 16:00:04.322"
+      ]
+    },
+    {
+      "query": "When was the 2021-04-07 16:00:04.335 Cinder volume usage audit completed?",
+      "relevant_texts": [
+        "2021-04-07 16:00:04.335 123173 cinder [req-f680846b-5de6-403d-a7a3-f9ae220752a3 - - - - -] volume usage audit completed"
+      ]
+    },
+    {
+      "query": "How many snapshots did Cinder find at 2021-04-07 17:00:04.255?",
+      "relevant_texts": [
+        "2021-04-07 17:00:04.255 130888 cinder [req-1024939f-7ba5-4445-b39c-87ab78fbf19a - - - - -] found 0 snapshots"
+      ]
+    },
+    {
+      "query": "When was the Cinder volume usage audit completed at 2021-04-07 17:00:04.268?",
+      "relevant_texts": [
+        "2021-04-07 17:00:04.268 130888 cinder [req-1024939f-7ba5-4445-b39c-87ab78fbf19a - - - - -] volume usage audit completed"
+      ]
+    },
+    {
+      "query": "What did the Cinder warning say about the v1 API at 2021-04-29 11:16:39.587?",
+      "relevant_texts": [
+        "2021-04-29 11:16:39.587 1044505 cinder.api [-] the v1 api has been removed"
+      ]
+    },
+    {
+      "query": "What configuration did Cinder recommend for the deprecated v2 API at 2021-04-29 11:16:39.587?",
+      "relevant_texts": [
+        "2021-04-29 11:16:39.587 1044505 cinder.api [-] the v2 api is deprecated"
+      ]
+    },
+    {
+      "query": "Which Cinder API was reported as deprecated at 2021-04-29 11:16:40.661?",
+      "relevant_texts": [
+        "2021-04-29 11:16:40.661 1044505 cinder.api.contrib.hosts"
+      ]
+    },
+    {
+      "query": "What setting did Keystone middleware recommend changing in the Cinder warning at 2021-04-29 11:16:40.719?",
+      "relevant_texts": [
+        "2021-04-29 11:16:40.719 1044505 keystonemiddleware.auth_token"
+      ]
+    },
+    {
+      "query": "What option replaces auth_uri in the Cinder Keystone configuration warning at 2021-04-29 11:16:40.729?",
+      "relevant_texts": [
+        "2021-04-29 11:16:40.729 1044505 oslo_config.cfg"
+      ]
+    },
+    {
+      "query": "What HTTP status did the Glance image-list request return at 2021-04-08 03:01:18.833?",
+      "relevant_texts": [
+        "2021-04-08 03:01:18.833"
+      ]
+    },
+    {
+      "query": "Which image schema endpoint did Glance serve at 2021-04-08 03:01:18.843?",
+      "relevant_texts": [
+        "2021-04-08 03:01:18.843"
+      ]
+    },
+    {
+      "query": "What visibility filter was used by the Glance image-list request at 2021-04-08 03:01:18.899?",
+      "relevant_texts": [
+        "2021-04-08 03:01:18.899"
+      ]
+    },
+    {
+      "query": "What status did the Glance image-detail request return at 2021-04-08 03:01:35.959?",
+      "relevant_texts": [
+        "2021-04-08 03:01:35.959"
+      ]
+    },
+    {
+      "query": "What status filter was used in Glance's image list at 2021-04-28 18:14:13.729?",
+      "relevant_texts": [
+        "2021-04-28 18:14:13.729"
+      ]
+    },
+    {
+      "query": "Which schema did Glance return at 2021-04-28 18:14:15.381?",
+      "relevant_texts": [
+        "2021-04-28 18:14:15.381"
+      ]
+    },
+    {
+      "query": "Which resource type was queried for Glance metadata at 2021-04-28 18:14:15.555?",
+      "relevant_texts": [
+        "req-0c6f9ac2-7d4d-47b2-ae14-25aecabd7442"
+      ]
+    },
+    {
+      "query": "What resource type was requested from the Glance metadata namespace endpoint at 2021-04-28 18:14:15.555?",
+      "relevant_texts": [
+        "req-d6c9fe80-75d9-4397-90ef-a949a88fcbd8"
+      ]
+    },
+    {
+      "query": "Which Nova resource type did the metadata request use at 2021-04-28 18:14:15.555?",
+      "relevant_texts": [
+        "req-4ca7c5f0-f02f-4aab-8352-8d1a81fa9197"
+      ]
+    },
+    {
+      "query": "Which Cinder resource type was requested from Glance metadata at 2021-04-28 18:14:15.559?",
+      "relevant_texts": [
+        "req-962b0a72-d2d3-463f-95fa-dde78b736dad"
+      ]
+    },
+    {
+      "query": "Which Nova server metadata property target was queried at 2021-04-28 18:14:15.583?",
+      "relevant_texts": [
+        "req-22bf2a65-bdae-4a4e-ade8-60667db16260"
+      ]
+    },
+    {
+      "query": "Which image endpoint did Glance query at 2021-04-28 18:13:25.411?",
+      "relevant_texts": [
+        "2021-04-28 18:13:25.411"
+      ]
+    },
+    {
+      "query": "Which Glance image collection did the 2021-04-29 11:17:28.039 request list?",
+      "relevant_texts": [
+        "2021-04-29 11:17:28.039"
+      ]
+    },
+    {
+      "query": "What limit was used for the Glance metadata namespace listing at 2021-06-07 01:57:13.324?",
+      "relevant_texts": [
+        "2021-06-07 01:57:13.324"
+      ]
+    },
+    {
+      "query": "What image type of metadata namespace was queried on 2021-06-08 17:53:35.210?",
+      "relevant_texts": [
+        "2021-06-08 17:53:35.210"
+      ]
+    },
+    {
+      "query": "What Glance metadata resource type was queried at 2021-06-09 12:11:06.060?",
+      "relevant_texts": [
+        "2021-06-09 12:11:06.060"
+      ]
+    },
+    {
+      "query": "What was incorrect about the service token submitted to Glance at 2021-04-28 18:15:40.461?",
+      "relevant_texts": [
+        "2021-04-28 18:15:40.461 551 keystonemiddleware.auth_token [-] a valid token was submitted as a service token"
+      ]
+    },
+    {
+      "query": "What did Keystone middleware recommend setting to True in its 2021-04-09 05:53:05.844 warning?",
+      "relevant_texts": [
+        "2021-04-09 05:53:05.844"
+      ]
+    },
+    {
+      "query": "What database configuration option replaced idle_timeout in the 2021-06-06 00:16:30.917 warning?",
+      "relevant_texts": [
+        "2021-06-06 00:16:30.917"
+      ]
+    }
+  ]
+}

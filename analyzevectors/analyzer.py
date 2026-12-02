@@ -50,6 +50,7 @@ class LogAnalyzer:
     """RAG-based log analyzer combining retrieval with LLM generation."""
 
     DEFAULT_RERANKER_MODEL = "cross-encoder/ms-marco-MiniLM-L-6-v2"
+    RERANKER_SCORE_WEIGHT = 0.7
 
     def __init__(
         self,
@@ -57,7 +58,7 @@ class LogAnalyzer:
         embedder: LogEmbedder,
         model: str | None = None,
         top_k: int = 10,
-        alpha: float = 0.7,
+        alpha: float = 0.3,
         reranker_model: str | None = None,
         rerank_multiplier: int = 4,
     ):
@@ -111,12 +112,30 @@ class LogAnalyzer:
             print(f"Reranker unavailable, falling back to hybrid scores: {exc}")
             return candidates[:limit]
 
-        reranked = sorted(
-            ((chunk, float(score)) for (chunk, _), score in zip(candidates, rerank_scores)),
-            key=lambda item: item[1],
-            reverse=True,
-        )
-        return reranked[:limit]
+        rerank_values = [float(score) for score in rerank_scores]
+        rerank_min, rerank_max = min(rerank_values), max(rerank_values)
+        rerank_range = rerank_max - rerank_min
+
+        hybrid_values = [score for _, score in candidates]
+        hybrid_min, hybrid_max = min(hybrid_values), max(hybrid_values)
+        hybrid_range = hybrid_max - hybrid_min
+
+        ranked = []
+        for (chunk, hybrid_score), rerank_score in zip(candidates, rerank_values):
+            normalized_rerank = (
+                (rerank_score - rerank_min) / rerank_range if rerank_range else 0.0
+            )
+            normalized_hybrid = (
+                (hybrid_score - hybrid_min) / hybrid_range if hybrid_range else 0.0
+            )
+            combined_score = (
+                self.RERANKER_SCORE_WEIGHT * normalized_rerank
+                + (1 - self.RERANKER_SCORE_WEIGHT) * normalized_hybrid
+            )
+            ranked.append((chunk, rerank_score, combined_score))
+
+        reranked = sorted(ranked, key=lambda item: item[2], reverse=True)
+        return [(chunk, score) for chunk, score, _ in reranked[:limit]]
 
     def retrieve(self, query: str, rerank_results: bool = True) -> list[tuple[str, float]]:
         """Retrieve relevant log chunks using hybrid search, then rerank them."""

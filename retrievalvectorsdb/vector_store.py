@@ -5,11 +5,30 @@ and BM25 for keyword-based retrieval (hybrid search).
 
 import json
 import pickle
+import re
 from pathlib import Path
 
 import faiss
 import numpy as np
 from rank_bm25 import BM25Okapi
+
+
+_TOKEN_PATTERN = re.compile(
+    r"\d{4}-\d{2}-\d{2}|\d{2}:\d{2}:\d{2}(?:\.\d+)?|[a-z]+|\d+",
+    re.IGNORECASE,
+)
+
+
+def _tokenize(text: str) -> list[str]:
+    """Tokenize words and timestamps consistently for sparse indexing and search."""
+    matches = _TOKEN_PATTERN.findall(text.casefold())
+    tokens = []
+    for token in matches:
+        if "." in token and ":" in token:
+            tokens.extend((token, token.split(".", maxsplit=1)[0]))
+        else:
+            tokens.append(token)
+    return tokens
 
 
 class VectorStore:
@@ -30,7 +49,7 @@ class VectorStore:
         self.embedding_dim = embeddings.shape[1]
         
         #BM25 index
-        tokenized = [chunk.lower().split() for chunk in chunks]
+        tokenized = [_tokenize(chunk) for chunk in chunks]
         self.bm25 = BM25Okapi(tokenized)
 
         print(f"Vector store built: {len(chunks)} chunks, dim={self.embedding_dim}")
@@ -53,7 +72,7 @@ class VectorStore:
         """Search using BM25-keyword-based. Returns chunks, score pairs."""
         if self.bm25 is None:
             raise ValueError("BM25 index not built. Call build() first.")
-        tokenized_query = query.lower().split()
+        tokenized_query = _tokenize(query)
         scores = self.bm25.get_scores(tokenized_query)
         top_indices = np.argsort(scores)[::-1][:top_k]
         results = [(self.chunks[i], float(scores[i])) for i in top_indices if scores[i] > 0]
@@ -64,7 +83,7 @@ class VectorStore:
         query: str,
         query_embedding: np.ndarray,
         top_k: int = 10,
-        alpha: float = 0.7,
+        alpha: float = 0.3,
     ) -> list[tuple[str, float]]:
         """Hybrid search combining dense (FAISS) and sparse (BM25) results.
 

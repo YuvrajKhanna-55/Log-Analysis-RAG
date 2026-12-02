@@ -67,6 +67,7 @@ class LogCleaner:
         result = self.PATTERNS["repeated_whitespace"].sub(" ", result)
         result = result.strip()
         result = result.lower()
+        return result
 
     def extract_log_level(self, text: str) -> Optional[str]:
         """

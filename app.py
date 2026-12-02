@@ -187,7 +187,7 @@ def main():
             vector_store=store,
             embedder=load_embedder(),
             top_k=10,
-            alpha=0.7,
+            alpha=0.3,
         )
 
     if st.button("🔍 Analyze", type="primary", disabled=not query):
